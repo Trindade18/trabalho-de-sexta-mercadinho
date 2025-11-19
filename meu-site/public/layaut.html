@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piacere Pastifício Artesanal</title>
+    <link rel="stylesheet" href="layaut.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">Piacere Pastifício</h1>
+            <nav>
+                <ul>
+                    <li><a href="layaut.html">Home</a></li>
+                    <li><a href="#lasanha">Lasanha</a></li>
+                    <li><a href="#quemsomos">Quem Somos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    
+                    <!-- Menu do Usuário (aparece quando NÃO está logado) -->
+                    <li id="menu-nao-logado">
+                        <a href="javascript:void(0)" onclick="abrirModal('login')">
+                            <i class="fas fa-user"></i> Entrar
+                        </a>
+                    </li>
+                    
+                    <!-- Menu do Usuário (aparece quando está logado) -->
+                    <li id="menu-logado" style="display: none;">
+                        <span id="nome-usuario" style="color: white; margin-right: 10px;"></span>
+                        <a href="javascript:void(0)" onclick="abrirPainel()" style="margin-right: 10px;">
+                            <i class="fas fa-user-circle"></i> Meus Pedidos
+                        </a>
+                        <a href="javascript:void(0)" onclick="fazerLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="carrinho.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" style="display: none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="container">
+            <h2>Piacere: O Artesanato da Itália na Sua Mesa.</h2>
+            <p>Massa fresca feita à mão. É só assar e servir!</p>
+            <a href="#lasanha" class="cta-button">ESCOLHA A SUA LASANHA AGORA</a>
+        </div>
+    </section>
+
+    <section class="highlights">
+        <div class="container">
+            <div class="highlight-item">
+                <i class="fas fa-hand-sparkles"></i>
+                <h3>Fatto a Mano</h3>
+                <p>Tradição e carinho no preparo de cada massa.</p>
+            </div>
+            <div class="highlight-item">
+                <i class="fas fa-cheese"></i>
+                <h3>Ingredientes Frescos</h3>
+                <p>Apenas o melhor para o sabor autêntico que você merece.</p>
+            </div>
+            <div class="highlight-item">
+                <i class="fas fa-utensils"></i>
+                <h3>Praticidade Gourmet</h3>
+                <p>Do freezer ao forno. É só aquecer e degustar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="lasanha" class="product-showcase">
+        <div class="container">
+            <h2>Nossos Produtos Artesanais</h2>
+            
+            <div class="product-list" id="product-list">
+                <!-- Card 1 -->
+                <div class="product-card" data-produto-id="1">
+                    <div class="product-image">
+                        <img src="Lasanha 3.jfif" alt="Lasanha Bolonhesa Clássica">
+                    </div>
+                    <h3>Lasanha Bolonhesa Clássica</h3>
+                    <p class="price">R$ 49,90</p>
+                    <a href="javascript:void(0)" class="btn-detalhes" onclick="adicionarAoCarrinho(1)">Adicionar ao carrinho</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card" data-produto-id="2">
+                    <div class="product-image">
+                        <img src="Lasanha 2.jfif" alt="Lasanha Quatro Queijos">
+                    </div>
+                    <h3>Lasanha Quatro Queijos</h3>
+                    <p class="price">R$ 49,90</p>
+                    <a href="javascript:void(0)" class="btn-detalhes" onclick="adicionarAoCarrinho(2)">Adicionar ao carrinho</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card" data-produto-id="3">
+                    <div class="product-image">
+                        <img src="Essenza.jfif" alt="Essenza Piacere">
+                    </div>
+                    <h3>Essenza Piacere</h3>
+                    <p class="price">R$ 24,90</p>
+                    <a href="javascript:void(0)" class="btn-detalhes" onclick="adicionarAoCarrinho(3)">Adicionar ao carrinho</a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="product-card" data-produto-id="4">
+                    <div class="product-image">
+                        <img src="Molho com sugo de azeitonas verdes.jfif" alt="Molho ao Sugo com Azeitonas Verdes">
+                    </div>
+                    <h3>Molho ao Sugo com Azeitonas Verdes</h3>
+                    <p class="price">R$ 29,90</p>
+                    <a href="javascript:void(0)" class="btn-detalhes" onclick="adicionarAoCarrinho(4)">Adicionar ao carrinho</a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="product-card" data-produto-id="5">
+                    <div class="product-image">
+                        <img src="massa fresca.jfif" alt="Massa Fresca">
+                    </div>
+                    <h3>Massa Fresca</h3>
+                    <p class="price">R$ 19,90</p>
+                    <a href="javascript:void(0)" class="btn-detalhes" onclick="adicionarAoCarrinho(5)">Adicionar ao carrinho</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quemsomos" class="sobre-nos">
+        <div class="container">
+            <h2>Quem Somos</h2>
+            <p>
+               A Piacere nasceu do sonho de trazer um pedacinho da Itália para Goiânia. A ideia sempre foi criar um empório que reunisse o melhor da tradição italiana: massas frescas, farinhas importadas, trufas, doces e produtos típicos e ao mesmo tempo, carregasse um toque de brasilidade, refletido na criatividade e no carinho de quem faz. Tudo começou de forma simples, em uma conversa despretensiosa entre primas. O desejo era abrir um empório italiano acolhedor, sem grandes pretensões, apenas um espaço para compartilhar sabores, histórias e experiências. Com o tempo, os caminhos se transformaram e novas parcerias surgiram. Amigos de longa data, os dois sempre sonharam em empreender juntos, e a sintonia foi imediata. A partir daí, o projeto amadureceu para tornar o sonho realidade. Hoje, a Piacere é mais do que um empório: é um espaço onde a Itália e o Brasil se encontram à mesa: com sabor, autenticidade e afeto em cada detalhe.
+            </p>
+            <div class="sobre-imagem">
+                <img src="logo.jfif" alt="Nossa cozinha artesanal">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <p>&copy; 2024 Piacere Pastifício. Todos os direitos reservados. | Contato: (XX) XXXX-XXXX</p>
+
+            <div class="social">
+                <a href="https://instagram.com/piacerepastificio" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/seuwhatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="Logo 2.jfif" alt="Logo Piacere Pastifício">
+                </div>
+                <h3>Piacere Pastifício</h3>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="modal-auth" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal()">&times;</span>
+            
+            <!-- Login -->
+            <div id="form-login">
+                <h2>🔑 Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginSenha" placeholder="Senha">
+                <button onclick="fazerLogin()">Entrar</button>
+                <p>Não tem conta? <a href="javascript:void(0)" onclick="trocarForm('cadastro')">Cadastre-se</a></p>
+            </div>
+            
+            <!-- Cadastro -->
+            <div id="form-cadastro" style="display: none;">
+                <h2>📝 Cadastro</h2>
+                <input type="text" id="cadastroNome" placeholder="Nome completo">
+                <input type="email" id="cadastroEmail" placeholder="Email">
+                <input type="password" id="cadastroSenha" placeholder="Senha">
+                <input type="text" id="cadastroTelefone" placeholder="Telefone">
+                <input type="text" id="cadastroEndereco" placeholder="Endereço">
+                <button onclick="fazerCadastro()">Cadastrar</button>
+                <p>Já tem conta? <a href="javascript:void(0)" onclick="trocarForm('login')">Faça login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensagem de sucesso/erro -->
+    <div id="toast-message" class="toast-message"></div>
+
+    <!-- IMPORTANTE: Script inline primeiro para garantir que as funções existam -->
+    <script>
+        // Funções básicas inline para garantir funcionamento
+        function abrirModal(tipo) {
+            console.log('Abrindo modal:', tipo);
+            const modal = document.getElementById('modal-auth');
+            if (modal) {
+                modal.style.display = 'flex';
+                trocarForm(tipo);
+            } else {
+                console.error('Modal não encontrado!');
+            }
+        }
+
+        function fecharModal() {
+            const modal = document.getElementById('modal-auth');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function trocarForm(tipo) {
+            const formLogin = document.getElementById('form-login');
+            const formCadastro = document.getElementById('form-cadastro');
+            
+            if (tipo === 'login') {
+                formLogin.style.display = 'block';
+                formCadastro.style.display = 'none';
+            } else {
+                formLogin.style.display = 'none';
+                formCadastro.style.display = 'block';
+            }
+        }
+
+        // Fecha modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-auth');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        };
+    </script>
+    
+    <!-- CSS inline para garantir que o modal apareça -->
+    <style>
+        /* Modal */
+        .modal {
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h2 {
+            color: #1A433A;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 14px;
+            background-color: #1A433A;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .modal-content button:hover {
+            background-color: #0d2a24;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-content p {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .modal-content a {
+            color: #E64A19;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #cart-count {
+            background-color: #E64A19;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 12px;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 8px;
+            z-index: 10001;
+            transition: bottom 0.3s;
+        }
+
+        .toast-message.show {
+            bottom: 30px;
+        }
+
+        .toast-success { background-color: #4caf50; }
+        .toast-error { background-color: #f44336; }
+    </style>
+    <script>
+        // Funções básicas do Modal (MANTIDAS)
+        function abrirModal(tipo) {
+            console.log('Abrindo modal:', tipo);
+            const modal = document.getElementById('modal-auth');
+            if (modal) {
+                modal.style.display = 'flex';
+                trocarForm(tipo);
+            } else {
+                console.error('Modal não encontrado!');
+            }
+        }
+
+        function fecharModal() {
+            const modal = document.getElementById('modal-auth');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function trocarForm(tipo) {
+            const formLogin = document.getElementById('form-login');
+            const formCadastro = document.getElementById('form-cadastro');
+            
+            if (tipo === 'login') {
+                formLogin.style.display = 'block';
+                formCadastro.style.display = 'none';
+            } else {
+                formLogin.style.display = 'none';
+                formCadastro.style.display = 'block';
+            }
+        }
+
+        // Fecha modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-auth');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        };
+
+        // --- FUNÇÕES DE CARRINHO CORRIGIDAS ---
+
+        // Função principal que adiciona o item ao localStorage
+        function adicionarAoCarrinho(produtoId) {
+            // 1. Encontra o card do produto no DOM
+            const card = document.querySelector(`.product-card[data-produto-id="${produtoId}"]`);
+            if (!card) {
+                alert('Erro: Card do produto não encontrado.');
+                return;
+            }
+
+            // 2. Extrai os dados do produto do HTML
+            const nome = card.querySelector('h3').textContent.trim();
+            const precoTexto = card.querySelector('.price').textContent.trim();
+            // A imagem é opcional, mas vamos tentar pegar o src
+            const imagem = card.querySelector('img') ? card.querySelector('img').getAttribute('src') : '';
+
+            // Cria o objeto do novo item
+            const novoItem = {
+                id: produtoId,
+                name: nome,
+                price: precoTexto, // Ex: "R$ 49,90"
+                image: imagem,
+            };
+
+            // 3. Pega o carrinho atual (lê o localStorage)
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // 4. Adiciona o novo item
+            cart.push(novoItem);
+
+            // 5. Salva o carrinho atualizado no localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // 6. Atualiza o contador e dá feedback
+            atualizarContadorCarrinho();
+            alert(`"${nome}" adicionado ao carrinho!`);
+        }
+
+        // Função para atualizar o contador de itens no cabeçalho
+        function atualizarContadorCarrinho() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const countElement = document.getElementById('cart-count');
+            
+            // Conta o número total de itens
+            const totalItens = cart.length;
+
+            if (totalItens > 0) {
+                countElement.textContent = totalItens;
+                countElement.style.display = 'inline';
+            } else {
+                countElement.style.display = 'none';
+            }
+        }
+
+        // Chama a função de contador assim que a página é carregada
+        window.addEventListener('load', atualizarContadorCarrinho);
+
+        // Funções que você tinha no script-piacere.js (Login/Cadastro)
+        // Devem ser removidas, pois dependem de um servidor (localhost:3000)
+        function fazerLogin() {
+             alert('Função de Login desativada. Requer um servidor rodando.');
+        }
+
+        function fazerCadastro() {
+             alert('Função de Cadastro desativada. Requer um servidor rodando.');
+        }
+
+    </script>
+</body>
+</html>

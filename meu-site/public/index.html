@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛒 Sistema de Mercadinho - Pedidos e Entregas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 Sistema de Mercadinho</h1>
+    <p class="subtitle">Gestão de Pedidos e Entregas</p>
+
+    <!-- ÁREA NÃO LOGADA -->
+    <div id="areaNaoLogada">
+      <!-- CADASTRO -->
+      <section class="section">
+        <h2>📝 Cadastro</h2>
+        <input type="text" id="nome" placeholder="Nome completo" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="senha" placeholder="Senha" required>
+        <input type="text" id="telefone" placeholder="Telefone (opcional)">
+        <input type="text" id="endereco" placeholder="Endereço (opcional)">
+        <select id="role" style="display: none;">
+          <option value="cliente">Cliente</option>
+          <option value="funcionario">Funcionário</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button onclick="cadastrar()" class="btn-primary">Cadastrar como Cliente</button>
+      </section>
+
+      <!-- LOGIN -->
+      <section class="section">
+        <h2>🔑 Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginSenha" placeholder="Senha" required>
+        <button onclick="login()" class="btn-primary">Entrar</button>
+      </section>
+    </div>
+
+    <!-- ÁREA LOGADA -->
+    <div id="areaLogada" style="display: none;">
+      <!-- NAVEGAÇÃO -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="mostrarAba('produtos')" id="tab-produtos">🛍️ Produtos</button>
+        <button class="tab-btn" onclick="mostrarAba('meus-pedidos')" id="tab-meus-pedidos">📦 Meus Pedidos</button>
+        <button class="tab-btn" onclick="mostrarAba('carrinho')" id="tab-carrinho">🛒 Carrinho (<span id="carrinho-count">0</span>)</button>
+        <button class="tab-btn" onclick="mostrarAba('dashboard')" id="tab-dashboard" style="display: none;">📊 Dashboard</button>
+        <button class="tab-btn" onclick="mostrarAba('todos-pedidos')" id="tab-todos-pedidos" style="display: none;">👥 Todos os Pedidos</button>
+        <button class="tab-btn" onclick="mostrarAba('gerenciar-produtos')" id="tab-gerenciar-produtos" style="display: none;">⚙️ Produtos</button>
+        <button class="tab-btn" onclick="mostrarAba('gerenciar-usuarios')" id="tab-gerenciar-usuarios" style="display: none;">👥 Funcionários</button>
+        <button class="tab-btn" onclick="mostrarAba('entregas')" id="tab-entregas" style="display: none;">🚚 Entregas</button>
+        <button class="tab-btn" onclick="logout()" class="btn-danger">🚪 Sair</button>
+      </nav>
+
+      <!-- ABA: PRODUTOS -->
+      <div id="aba-produtos" class="aba">
+        <h2>🛍️ Produtos Disponíveis</h2>
+        <div class="filtros-produtos">
+          <input type="text" id="busca-produtos" placeholder="🔍 Buscar produtos..." oninput="filtrarProdutos()" style="flex: 1; margin-right: 10px;">
+          <select id="filtro-categoria" onchange="filtrarProdutos()" style="width: 200px;">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <div id="lista-produtos" class="produtos-grid"></div>
+      </div>
+
+      <!-- ABA: MEUS PEDIDOS -->
+      <div id="aba-meus-pedidos" class="aba" style="display: none;">
+        <h2>📦 Meus Pedidos</h2>
+        <div class="filtros-pedidos">
+          <select id="filtro-status-pedidos" onchange="filtrarMeusPedidos()">
+            <option value="">Todos os status</option>
+            <option value="pendente">Pendente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="preparando">Preparando</option>
+            <option value="saiu_entrega">Saiu para Entrega</option>
+            <option value="entregue">Entregue</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div id="lista-meus-pedidos"></div>
+      </div>
+
+      <!-- ABA: CARRINHO -->
+      <div id="aba-carrinho" class="aba" style="display: none;">
+        <h2>🛒 Carrinho de Compras</h2>
+        <div id="carrinho-itens"></div>
+        <div class="carrinho-total">
+          <strong>Total: R$ <span id="carrinho-total">0.00</span></strong>
+        </div>
+        <input type="text" id="endereco-entrega" placeholder="Endereço de entrega" style="width: 100%; margin: 10px 0;">
+        <input type="text" id="telefone-contato" placeholder="Telefone para contato" style="width: 100%; margin: 10px 0;">
+        <textarea id="observacoes-pedido" placeholder="Observações (opcional)" style="width: 100%; margin: 10px 0; min-height: 60px;"></textarea>
+        <button onclick="finalizarPedido()" class="btn-success" style="width: 100%;">✅ Finalizar Pedido</button>
+      </div>
+
+      <!-- ABA: DASHBOARD (FUNCIONÁRIOS) -->
+      <div id="aba-dashboard" class="aba" style="display: none;">
+        <h2>📊 Dashboard</h2>
+        <div id="dashboard-estatisticas" class="dashboard-grid"></div>
+      </div>
+
+      <!-- ABA: TODOS OS PEDIDOS (FUNCIONÁRIOS) -->
+      <div id="aba-todos-pedidos" class="aba" style="display: none;">
+        <h2>👥 Todos os Pedidos</h2>
+        <div class="filtros-pedidos">
+          <select id="filtro-status-todos-pedidos" onchange="filtrarTodosPedidos()">
+            <option value="">Todos os status</option>
+            <option value="pendente">Pendente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="preparando">Preparando</option>
+            <option value="saiu_entrega">Saiu para Entrega</option>
+            <option value="entregue">Entregue</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div id="lista-todos-pedidos"></div>
+      </div>
+
+      <!-- ABA: GERENCIAR PRODUTOS (FUNCIONÁRIOS) -->
+      <div id="aba-gerenciar-produtos" class="aba" style="display: none;">
+        <h2>⚙️ Gerenciar Produtos</h2>
+        <div class="form-produto">
+          <h3>Adicionar Novo Produto</h3>
+          <input type="text" id="produto-nome" placeholder="Nome do produto">
+          <textarea id="produto-descricao" placeholder="Descrição"></textarea>
+          <input type="number" id="produto-preco" placeholder="Preço" step="0.01">
+          <input type="number" id="produto-estoque" placeholder="Estoque">
+          <input type="text" id="produto-categoria" placeholder="Categoria">
+          <button onclick="criarProduto()" class="btn-primary">➕ Adicionar Produto</button>
+        </div>
+        <div id="lista-produtos-admin"></div>
+      </div>
+
+      <!-- ABA: GERENCIAR USUÁRIOS (ADMIN) -->
+      <div id="aba-gerenciar-usuarios" class="aba" style="display: none;">
+        <h2>👥 Gerenciar Funcionários</h2>
+        <div class="form-produto">
+          <h3>Adicionar Novo Funcionário</h3>
+          <input type="text" id="funcionario-nome" placeholder="Nome completo">
+          <input type="email" id="funcionario-email" placeholder="Email">
+          <input type="password" id="funcionario-senha" placeholder="Senha">
+          <input type="text" id="funcionario-telefone" placeholder="Telefone (opcional)">
+          <select id="funcionario-role">
+            <option value="funcionario">Funcionário</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button onclick="criarFuncionario()" class="btn-primary">➕ Adicionar Funcionário</button>
+        </div>
+        <div id="lista-funcionarios"></div>
+      </div>
+
+      <!-- ABA: ENTREGAS (FUNCIONÁRIOS) -->
+      <div id="aba-entregas" class="aba" style="display: none;">
+        <h2>🚚 Entregas</h2>
+        <div class="filtros-pedidos">
+          <select id="filtro-status-entregas" onchange="filtrarEntregas()">
+            <option value="">Todos os status</option>
+            <option value="aguardando">Aguardando</option>
+            <option value="em_transito">Em Trânsito</option>
+            <option value="entregue">Entregue</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div id="lista-entregas"></div>
+      </div>
+    </div>
+
+    <!-- MENSAGENS -->
+    <p id="mensagem" class="mensagem"></p>
+  </div>
+  <!-- Substitua a linha do carrinho no header por isso: -->
+<li id="user-menu">
+    <a href="#" id="btn-login" onclick="abrirModal('login')">Entrar</a>
+</li>
+<li><a href="carrinho.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a></li>
+<!-- Modal de Login/Cadastro -->
+<div id="modal-auth" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        
+        <!-- Login -->
+        <div id="form-login">
+            <h2>🔑 Login</h2>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginSenha" placeholder="Senha">
+            <button onclick="fazerLogin()">Entrar</button>
+            <p>Não tem conta? <a href="#" onclick="trocarForm('cadastro')">Cadastre-se</a></p>
+        </div>
+        
+        <!-- Cadastro -->
+        <div id="form-cadastro" style="display: none;">
+            <h2>📝 Cadastro</h2>
+            <input type="text" id="cadastroNome" placeholder="Nome completo">
+            <input type="email" id="cadastroEmail" placeholder="Email">
+            <input type="password" id="cadastroSenha" placeholder="Senha">
+            <input type="text" id="cadastroTelefone" placeholder="Telefone">
+            <input type="text" id="cadastroEndereco" placeholder="Endereço">
+            <button onclick="fazerCadastro()">Cadastrar</button>
+            <p>Já tem conta? <a href="#" onclick="trocarForm('login')">Faça login</a></p>
+        </div>
+    </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>

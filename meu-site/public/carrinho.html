@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Carrinho | Piacere Pastifício</title>
+    <link rel="stylesheet" href="layaut.css">
+    <style>
+        body {
+            background: #fafafa;
+            font-family: Arial, sans-serif;
+        }
+
+        .cart-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .cart-item img {
+            width: 100px;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        .cart-item h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        .cart-item p {
+            margin: 5px 0;
+        }
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        .btn-finalizar {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            background: #c0392b;
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-finalizar:hover {
+            background: #a93226;
+        }
+        .btn-limpar {
+            display: inline-block;
+            text-align: center;
+            margin-top: 20px;
+            background: #888;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-limpar:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-container">
+        <h2>🛒 Seu Carrinho</h2>
+        <div id="cart-items"></div>
+        <p class="cart-total">Total: <span id="total-price">R$ 0,00</span></p>
+        <a href="finalizar.html" class="btn-finalizar">Finalizar Compra</a>
+        <a href="#" id="clear-cart" class="btn-limpar">Esvaziar Carrinho</a>
+    </div>
+
+    <script>
+        const cartItemsContainer = document.getElementById('cart-items');
+        const totalPriceElement = document.getElementById('total-price');
+        const clearCartButton = document.getElementById('clear-cart');
+
+        // Pega o carrinho do localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Se o carrinho estiver vazio, limpa e mostra mensagem
+        if (cart.length === 0) {
+            localStorage.removeItem('cart');
+            cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio 😢</p>';
+            totalPriceElement.textContent = 'R$ 0,00';
+        } else {
+            let total = 0;
+
+            // Renderiza os itens
+            cart.forEach((item, index) => {
+                // Garante que o preço é número válido
+                let priceNumber = parseFloat(
+                    item.price
+                        .replace('R$', '')
+                        .replace(',', '.')
+                        .replace('A partir de', '')
+                        .trim()
+                );
+                if (isNaN(priceNumber)) priceNumber = 0;
+
+                total += priceNumber;
+
+                const itemHTML = `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p>${item.price}</p>
+                        </div>
+                        <button class="remove-item" data-index="${index}" style="
+                            margin-left:auto;
+                            background:#c0392b;
+                            color:white;
+                            border:none;
+                            padding:6px 10px;
+                            border-radius:5px;
+                            cursor:pointer;
+                        ">Remover</button>
+                    </div>
+                `;
+                cartItemsContainer.insertAdjacentHTML('beforeend', itemHTML);
+            });
+
+            // Atualiza o total formatado
+            totalPriceElement.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+        }
+
+        // Função para limpar todo o carrinho
+        clearCartButton.addEventListener('click', e => {
+            e.preventDefault();
+            localStorage.removeItem('cart');
+            cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio 😢</p>';
+            totalPriceElement.textContent = 'R$ 0,00';
+        });
+
+        // Função para remover um item específico
+        document.addEventListener('click', e => {
+            if (e.target.classList.contains('remove-item')) {
+                const index = e.target.getAttribute('data-index');
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                location.reload(); // Atualiza a página para re-renderizar
+            }
+        });
+        // A função que VOCÊ PRECISA USAR na sua página layout.html
+function adicionarAoCarrinho(produtoId) {
+    // 1. Encontra o card do produto usando o data-produto-id
+    const card = document.querySelector(`.product-card[data-produto-id="${produtoId}"]`);
+    if (!card) {
+        console.error('Card do produto não encontrado para ID:', produtoId);
+        return;
+    }
+
+    // 2. Extrai os dados do produto do HTML
+    const nome = card.querySelector('h3').textContent.trim();
+    const precoTexto = card.querySelector('.price').textContent.trim();
+    const imagem = card.querySelector('img').getAttribute('src');
+
+    // Cria o objeto do novo item
+    const novoItem = {
+        id: produtoId,
+        name: nome,
+        price: precoTexto, // Ex: "R$ 49,90"
+        image: imagem,
+        // Quantidade fixa em 1 para este exemplo simples
+    };
+
+    // 3. Pega o carrinho atual do localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Adiciona o novo item
+    cart.push(novoItem);
+
+    // 4. Salva o carrinho atualizado no localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    // 5. Atualiza o contador (opcional, mas recomendado)
+    atualizarContadorCarrinho();
+
+    // Feedback para o usuário
+    alert(`"${nome}" adicionado ao carrinho!`);
+}
+
+// Opcional: Função para atualizar o contador de itens no cabeçalho
+function atualizarContadorCarrinho() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const countElement = document.getElementById('cart-count');
+    const totalItens = cart.length; // Contagem simples de itens (pode ser a soma das quantidades)
+
+    if (totalItens > 0) {
+        countElement.textContent = totalItens;
+        countElement.style.display = 'inline';
+    } else {
+        countElement.style.display = 'none';
+    }
+}
+
+// Chama a função de contador ao carregar a página (layout.html)
+window.addEventListener('load', atualizarContadorCarrinho);
+
+// Você pode remover todas as funções de API/backend que não está usando no momento (login, pedidos, etc.) para evitar erros no console.
+    </script>
+    
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra | Piacere Pastifício</title>
+  <style>
+    body {
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .checkout-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #c0392b;
+    }
+
+    .total {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .method {
+      border: 2px solid #eee;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .method:hover {
+      border-color: #c0392b;
+      background: #f9f9f9;
+    }
+
+    .method.selected {
+      border-color: #c0392b;
+      background: #fef1ef;
+    }
+
+    button {
+      width: 100%;
+      background: #c0392b;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #a93226;
+    }
+
+    .confirmation {
+      text-align: center;
+      margin-top: 30px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <h2>Finalizar Compra</h2>
+    <p class="total">Total: <span id="total"></span></p>
+
+    <h3>Escolha o método de pagamento:</h3>
+    <div class="payment-methods">
+      <div class="method" data-method="pix">💸 Pix</div>
+      <div class="method" data-method="debito">🏦 Cartão de Débito</div>
+      <div class="method" data-method="credito">💳 Cartão de Crédito</div>
+      <div class="method" data-method="alimentacao">🍝 Cartão Alimentação</div>
+    </div>
+
+    <button id="confirmar">Confirmar Pagamento</button>
+
+    <div class="confirmation" id="confirmation">
+      <h3>✅ Pedido finalizado com sucesso!</h3>
+      <p>Obrigado por comprar com a Piacere Pastifício 🍝</p>
+    </div>
+  </div>
+
+  <script>
+    const totalElement = document.getElementById('total');
+    const methods = document.querySelectorAll('.method');
+    const confirmButton = document.getElementById('confirmar');
+    const confirmation = document.getElementById('confirmation');
+
+    // Recupera o total do carrinho
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let total = 0;
+    cart.forEach(item => {
+      const priceNumber = parseFloat(item.price.replace('R$', '').replace(',', '.')) || 0;
+      total += priceNumber;
+    });
+    totalElement.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+    // Seleciona método de pagamento
+    let selectedMethod = null;
+    methods.forEach(method => {
+      method.addEventListener('click', () => {
+        methods.forEach(m => m.classList.remove('selected'));
+        method.classList.add('selected');
+        selectedMethod = method.dataset.method;
+      });
+    });
+
+    // Confirma pagamento
+    confirmButton.addEventListener('click', () => {
+      if (!selectedMethod) {
+        alert('Por favor, selecione um método de pagamento.');
+        return;
+      }
+
+      // Simula o pagamento e limpa o carrinho
+      localStorage.removeItem('cart');
+      confirmation.style.display = 'block';
+      confirmButton.style.display = 'none';
+      document.querySelector('.payment-methods').style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>

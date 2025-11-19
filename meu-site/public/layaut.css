@@ -1,0 +1,629 @@
+/* Cores da Marca */
+:root {
+    --piacere-verde: #1A433A; /* Verde Escuro da Embalagem */
+    --piacere-vermelho: #E64A19; /* Vermelho/Laranja dos Destaques */
+    --piacere-creme: #F5E9D3; /* Fundo Creme */
+    --piacere-branco: #FFFFFF;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    color: #333;
+    background-color: var(--piacere-creme);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background-color: var(--piacere-verde);
+    padding: 15px 0;
+    color: var(--piacere-branco);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: var(--piacere-branco);
+    text-decoration: none;
+    font-weig : bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--piacere-vermelho);
+}
+
+/* Banner */
+.banner {
+    background-color: var(--piacere-vermelho); /* Usa cor de destaque para alto impacto */
+    color: var(--piacere-branco);
+    text-align: center;
+    padding: 80px 0;
+    /* Poderia ser substituído por uma imagem de fundo */
+}
+
+.banner h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--piacere-verde);
+    color: var(--piacere-branco);
+    text-decoration: none;
+    padding: 15px 30px;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #0d2a24;
+}
+
+/* Destaques */
+.highlights {
+    background-color: var(--piacere-verde);
+    color: var(--piacere-branco);
+    padding: 50px 0;
+}
+
+.highlights .container {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.highlight-item {
+    width: 30%;
+}
+
+.highlight-item i {
+    font-size: 2.5em;
+    color: var(--piacere-vermelho); /* Ícones em destaque */
+    margin-bottom: 15px;
+}
+
+/* Vitrine de Produtos */
+.product-showcase {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.product-showcase h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--piacere-verde);
+}
+
+.product-list {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--piacere-branco);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    background-color: #ccc; /* Placeholder para a imagem */
+    height: 200px;
+    margin-bottom: 15px;
+    line-height: 200px;
+    color: #555;
+}
+
+.product-card h3 {
+    color: var(--piacere-vermelho);
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-detalhes {
+    display: inline-block;
+    background-color: var(--piacere-verde);
+    color: var(--piacere-branco);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-detalhes:hover {
+    background-color: #0d2a24;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: var(--piacere-creme);
+    padding: 20px 0;
+    text-align: center;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social a {
+    color: var(--piacere-creme);
+    font-size: 1.5em;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social a:hover {
+    color: var(--piacere-vermelho);
+}
+.product-card {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover; /* Preenche o espaço sem distorcer */
+    border-radius: 10px;
+}
+.product-card {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    width: 280px;           /* largura padrão do card */
+    height: 380px;          /* altura total do card */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;          /* quadrado fixo da imagem */
+    overflow: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4; /* caso a imagem não carregue */
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* cobre o quadrado sem distorcer */
+    border-radius: 10px;
+}
+.sobre-nos {
+    background-color: #fafafa;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.sobre-nos h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #b53a25;
+}
+
+.sobre-nos p {
+    font-size: 1.1em;
+    max-width: 700px;
+    margin: 10px auto;
+    line-height: 1.6;
+    color: #333;
+}
+
+.sobre-nos .sobre-imagem img {
+    max-width: 400px;
+    width: 100%;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.sobre-nos .sobre-imagem img {
+    max-width: 220px; /* imagem menor */
+    width: 100%;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);}
+/* --- Card reduzido do rodapé (Piacere Pastifício) --- */
+footer .product-card {
+    width: 120px;          /* reduz largura total do card */
+    padding: 10px;         /* padding menor */
+    margin: 15px auto;     /* centraliza no rodapé */
+    text-align: center;
+    background-color: transparent;
+    box-shadow: none;      /* sem sombra */
+    border: none;          /* remove borda se houver */
+    transform: none;       /* remove escalas acumuladas */
+}
+
+footer .product-card img {
+    width: 100%;           /* imagem ocupa todo o card */
+    height: auto;
+    border-radius: 10px;   /* mantém cantos arredondados */
+    object-fit: cover;     /* preenche o espaço sem distorcer */
+}
+
+footer .product-card h3 {
+    font-size: 12px;       /* texto proporcional ao novo tamanho */
+    margin-top: 6px;
+    color: var(--piacere-creme);}
+    /* Modal de Login */
+.modal {
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: var(--piacere-verde);
+    margin-bottom: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--piacere-verde);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.modal-content button:hover {
+    background-color: #0d2a24;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal-content p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.modal-content a {
+    color: var(--piacere-vermelho);
+    cursor: pointer;
+}
+
+#cart-count {
+    background-color: var(--piacere-vermelho);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#user-info span {
+    color: var(--piacere-branco);
+}
+
+#user-info button {
+    background-color: var(--piacere-vermelho);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+/* ====================================
+   ADICIONE ISSO NO FINAL DO layaut.css
+   ==================================== */
+
+/* Modal de Login/Cadastro */
+.modal {
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    color: var(--piacere-verde);
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: var(--piacere-verde);
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--piacere-verde);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover {
+    background-color: #0d2a24;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.modal-content p {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.modal-content a {
+    color: var(--piacere-vermelho);
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-content a:hover {
+    text-decoration: underline;
+}
+
+/* Toast Messages */
+.toast-message {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 16px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    z-index: 10001;
+    transition: bottom 0.3s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast-message.show {
+    bottom: 30px;
+}
+
+.toast-success {
+    background-color: #4caf50;
+}
+
+.toast-error {
+    background-color: #f44336;
+}
+
+.toast-info {
+    background-color: #2196f3;
+}
+
+/* Menu do usuário logado */
+#menu-logado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#nome-usuario {
+    color: var(--piacere-branco);
+    font-weight: 500;
+}
+
+/* Contador do carrinho */
+#cart-count {
+    background-color: var(--piacere-vermelho);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 12px;
+    margin-left: 5px;
+    font-weight: bold;
+    display: none;
+}
+
+/* Produtos sem estoque */
+.btn-detalhes[disabled],
+.btn-detalhes[style*="cursor: not-allowed"] {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+
+/* Responsividade do modal */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 30px 20px;
+        max-width: 95%;
+    }
+    
+    .modal-content h2 {
+        font-size: 20px;
+    }
+    
+    #menu-logado {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
